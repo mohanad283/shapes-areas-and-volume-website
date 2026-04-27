@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shape Laws</title>
+  <style>
+    body {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: 'Segoe UI';
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #1e293b;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    h1 { color: #38bdf8; text-align: center; }
+    #search { width: 100%; padding: 15px; margin: 20px 0; border: none; border-bottom: 2px solid #334155; background: transparent; color: #f1f5f9; font-size: 18px; outline: none; }
+    .result { margin: 1rem 0; background: #2d3748; padding: 1rem; border-radius: 8px; border-left: 4px solid #38bdf8; }
+    .formula { margin: 0.5rem 0; }
+    .label { color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Shape Laws</h1>
+    <input id="search" placeholder="Type a shape name..." />
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const shapes = [
+      { name: "circle_area", label: "Circle (Area)", area: "πr²", volume: "N/A" },
+      { name: "rectangle_area", label: "Rectangle (Area)", area: "l × w", volume: "N/A" },
+      { name: "square_area", label: "Square (Area)", area: "s²", volume: "N/A" },
+      { name: "triangle_equilateral", label: "Equilateral Triangle (Area)", area: "√3/4 × s²", volume: "N/A" },
+      { name: "triangle_isosceles", label: "Isosceles Triangle (Area)", area: "½ × b × h (special cases)", volume: "N/A" },
+      { name: "triangle_right", label: "Right-Angled Triangle (Area)", area: "½ × base × height", volume: "N/A" },
+      { name: "triangle_any", label: "Any Triangle (Area)", area: "½ × b × h", volume: "N/A" },
+      { name: "parallelogram_area", label: "Parallelogram (Area)", area: "b × h", volume: "N/A" },
+      { name: "rhombus_area", label: "Rhombus (Area)", area: "½ × d1 × d2", volume: "N/A" },
+      { name: "trapezoid_area", label: "Trapezoid (Area)", area: "½ × (a + b) × h", volume: "N/A" },
+      { name: "kite_area", label: "Kite (Area)", area: "½ × d1 × d2", volume: "N/A" },
+      { name: "cone_volume", label: "Cone (Volume)", area: "πr(r + √(r² + h²))", volume: "⅓πr²h" },
+      { name: "cylinder_volume", label: "Cylinder (Volume)", area: "2πr(r + h)", volume: "πr²h" },
+      { name: "pyramid_volume", label: "Pyramid (Volume)", area: "base area + ½ × perimeter × slant height", volume: "⅓ × base area × h" },
+      { name: "rectangular_prism_volume", label: "Rectangular Prism (Volume)", area: "2(lw + lh + wh)", volume: "l × w × h" },
+      { name: "sphere_volume", label: "Sphere (Volume)", area: "4πr²", volume: "4/3πr³" },
+      { name: "hexagon_regular", label: "Regular Hexagon (Area)", area: "3√3/2 × s²", volume: "N/A" }
+    ];
+
+    function renderResults(list) {
+      const container = document.getElementById("results");
+      if (!list.length) {
+        container.innerHTML = "";
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="result">
+          <h3>${item.label} <span class="label">(${item.name.replace('_', ' ')} )</span></h3>
+          <div class="formula"><span class="label">Area:</span> ${item.area}</div>
+          <div class="formula"><span class="label">Volume:</span> ${item.volume}</div>
+        </div>
+      `).join("");
+    }
+
+    function search() {
+      const term = document.getElementById("search").value.toLowerCase();
+      if (!term) { renderResults([]); return; }
+      const results = shapes.filter(s =>
+        s.name.toLowerCase().includes(term) || s.label.toLowerCase().includes(term)
+      );
+      renderResults(results);
+    }
+
+    document.getElementById("search").addEventListener("input", search);
+  </script>
+</body>
+</html>
